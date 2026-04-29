@@ -25,6 +25,12 @@
   src: url(fonts/Gaisyr-Bold.woff2) format("woff2");
   font-weight: 700;
 }
+@font-face {
+  font-family: Gaisyr;
+  src: url(fonts/Gaisyr-LightItalic.woff2) format("woff2");
+  font-weight: 300;
+  font-style: italic;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -41,7 +47,9 @@ html, body {
 
 body {
   font-family: "Diatype Mono Variable", monospace;
-  font-size: 1.1rem;
+  font-size: 11.5px;
+  font-weight: 448;
+  font-variation-settings: "MONO" 0.9, "slnt" 0;
   line-height: 1.1;
   overflow-x: hidden;
 }
@@ -87,12 +95,11 @@ main {
 .section {
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding: var(--pad);
+  padding: var(--pad) 25%;
   padding-bottom: calc(var(--pad) + var(--header-h));
   pointer-events: auto;
 }
 .section-intro {
-  justify-content: center;
   align-items: center;
 }
 .section-about {
@@ -106,10 +113,10 @@ main {
 .bodiba-text {
   font-family: Gaisyr, serif;
   font-style: italic;
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: -0.15em;
   line-height: 0.75;
-  color: rgba(0,0,0,0.85);
+  color: rgba(0,0,0,1);
   white-space: nowrap;
 }
 
@@ -303,13 +310,13 @@ const obs = new IntersectionObserver(entries => {
 document.querySelectorAll('main .section').forEach(s => obs.observe(s));
 setSlide(slides[0]);
 
-// Scale BODIBA text to fill its container width
+// Scale BODIBA to ~50% of viewport width (matching reference)
 function fitBodiba() {
   const el = document.querySelector('.bodiba-text');
   if (!el) return;
   let size = 10;
   el.style.fontSize = size + 'px';
-  while (el.scrollWidth < el.parentElement.clientWidth * 0.95 && size < 500) {
+  while (el.scrollWidth < window.innerWidth * 0.50 && size < 500) {
     size++;
     el.style.fontSize = size + 'px';
   }
